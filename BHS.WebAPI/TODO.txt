@@ -1,0 +1,11 @@
+TODO: add connection
+add mapper, add validation
+Change to internal exact classes
+internal, records, etc
+add mediatr pipeline
+add mapping profile
+
+Add migration
+
+cd BHS.WebAPI 
+dotnet ef migrations add {Migration name} --project ../BHS.Persistence --startup-project .

@@ -1,0 +1,7 @@
+﻿services:
+  bhs.webapi:
+    image: bhs.webapi
+    build:
+      context: .
+      dockerfile: BHS.WebAPI/Dockerfile
+
