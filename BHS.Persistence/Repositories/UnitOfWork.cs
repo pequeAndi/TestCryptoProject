@@ -1,19 +1,26 @@
 using BHS.Application.Interfaces.Repositories;
+using BHS.Domain.Entities.V2;
 using BHS.Persistence.Context;
 using Microsoft.EntityFrameworkCore.Storage;
 
 namespace BHS.Persistence.Repositories;
 
-public class UnitOfWork : IUnitOfWork
+internal class UnitOfWork : IUnitOfWork
 {
     private readonly ApplicationDbContext _context;
     private IDbContextTransaction? _transaction;
-    public IBlockchainRepository Blockchain { get; }
+    public IBlockRepository Blocks { get; }
+    public ITransactionRepository Transactions { get; }
+    public IGenericRepository<TransactionInputEntity> TransactionInputs { get; }
+    public IGenericRepository<TransactionOutputEntity> TransactionOutputs { get; }
     
     public UnitOfWork(ApplicationDbContext context)
     {
         _context = context;
-        Blockchain = new BlockchainRepository(_context);
+        Blocks = new BlockRepository(context);
+        Transactions = new TransactionRepository(context);
+        TransactionInputs = new GenericRepository<TransactionInputEntity>(context);
+        TransactionOutputs = new GenericRepository<TransactionOutputEntity>(context);
     }
     
     public async Task BeginTransactionAsync(CancellationToken ct = default)
