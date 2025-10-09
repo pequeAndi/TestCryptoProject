@@ -19,7 +19,8 @@ public static class DependencyInjection
         });
         
         services.AddScoped(typeof(IGenericRepository<>), typeof(GenericRepository<>));
-        services.AddScoped<IBlockchainRepository, BlockchainRepository>();
+        services.AddScoped<IBlockRepository, BlockRepository>();
+        services.AddScoped<ITransactionRepository, TransactionRepository>();
         services.AddScoped<IUnitOfWork, UnitOfWork>();
         return services;
     }

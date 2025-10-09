@@ -4,8 +4,8 @@ Change to internal exact classes
 internal, records, etc
 add mediatr pipeline
 add mapping profile
-
+Remove test from BlockChain type
 Add migration
 
 cd BHS.WebAPI 
-dotnet ef migrations add {Migration name} --project ../BHS.Persistence --startup-project .
+dotnet ef migrations add UpdateEntitiesWithTransactionsInfo --project ../BHS.Persistence --startup-project .

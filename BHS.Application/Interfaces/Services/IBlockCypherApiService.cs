@@ -1,0 +1,13 @@
+using BHS.Application.BlockCypher.Models;
+using BHS.Domain.Enums;
+
+namespace BHS.Application.Interfaces.Services;
+
+public interface IBlockCypherApiService
+{
+    Task<BlockchainModel?> GetLatestBlockchainInfoAsync(BlockchainType blockchainType);
+    Task<BlockModel?> GetBlockByHeightAsync(BlockchainType blockchainType, int height);
+    Task<BlockModel?> GetBlockByHashAsync(BlockchainType blockchainType, string hash);
+    Task<TransactionModel?> GetTransactionAsync(BlockchainType blockchainType, string transactionHash);
+    Task<TransactionModel[]> GetBlockTransactionsAsync(BlockchainType blockchainType, string blockHash);
+}

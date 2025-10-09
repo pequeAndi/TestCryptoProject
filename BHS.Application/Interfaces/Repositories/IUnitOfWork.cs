@@ -1,12 +1,16 @@
+using BHS.Domain.Entities.V2;
+
 namespace BHS.Application.Interfaces.Repositories;
 
 public interface IUnitOfWork : IDisposable
 {
-    IBlockchainRepository Blockchain { get; }
+    IBlockRepository Blocks { get; }
+    ITransactionRepository Transactions { get; }
+    IGenericRepository<TransactionInputEntity> TransactionInputs { get; }
+    IGenericRepository<TransactionOutputEntity> TransactionOutputs { get; }
+    Task BeginTransactionAsync(CancellationToken ct = default);
+    Task CommitAsync(CancellationToken ct = default);
+    Task RollbackAsync(CancellationToken ct = default);
 
-    Task BeginTransactionAsync(CancellationToken ct);
-    Task CommitAsync(CancellationToken ct);
-    Task RollbackAsync(CancellationToken ct);
-
-    Task<int> SaveChangesAsync(CancellationToken ct);
+    Task<int> SaveChangesAsync(CancellationToken ct = default);
 }

@@ -6,5 +6,5 @@ public enum BlockchainType
     Ethereum = 2,
     Litecoin = 3,
     Dash = 4,
-    BitcoinTestnet = 5
+    // BitcoinTestnet = 5
 }
