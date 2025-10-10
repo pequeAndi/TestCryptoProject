@@ -1,0 +1,48 @@
+version: '3.8'
+
+services:
+  # PostgreSQL Database
+  postgres:
+    image: postgres:15-alpine
+    container_name: bhs-postgres-test
+    environment:
+      POSTGRES_DB: blockchain_history
+      POSTGRES_USER: bhs_user
+      POSTGRES_PASSWORD: bhs_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data_test:/var/lib/postgresql/data
+    networks:
+      - bhs-network
+    restart: unless-stopped
+
+  # Main Web API Application
+  bhs.webapi:
+    image: bhs.webapi:latest
+    container_name: bhs-webapi-test
+    build:
+      context: .
+      dockerfile: BHS.WebAPI/Dockerfile
+    ports:
+      - "8080:8080"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ASPNETCORE_URLS=http://+:8080
+      - ConnectionStrings__DefaultConnection=Host=postgres;Port=5432;Database=blockchain_history;Username=bhs_user;Password=bhs_password
+      - BlockCypher__Token=token-from-blockcypher
+      - WebHooks__BaseUrl=http://localhost:8080
+      - WebHooks__IsActive=false
+    depends_on:
+      - postgres
+    networks:
+      - bhs-network
+    restart: unless-stopped
+
+volumes:
+  postgres_data_test:
+    driver: local
+
+networks:
+  bhs-network:
+    driver: bridge

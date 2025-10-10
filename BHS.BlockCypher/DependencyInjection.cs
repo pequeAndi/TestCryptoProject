@@ -28,6 +28,7 @@ public static class DependencyInjection
                 return new HttpClientService(httpClient, logger);
             })
             .AddScoped<IBlockCypherUrlBuilder, BlockCypherUrlBuilder>()
-            .AddScoped<IBlockCypherApiService, BlockCypherApiService>();
+            .AddScoped<IBlockCypherApiService, BlockCypherApiService>()
+            .AddSingleton<IWebHookService, WebHookService>();
     }
 }

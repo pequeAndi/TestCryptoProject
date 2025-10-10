@@ -10,4 +10,12 @@ public class BlockCypherOptions
     public int TimeoutSeconds { get; set; } = 30;
     public int MaxRetryAttempts { get; set; } = 3;
     public int RetryDelaySeconds { get; set; } = 2;
+    
+    public Dictionary<string, string> NetworkUrls { get; set; } = new()
+    {
+        { "Bitcoin", "btc/main" },
+        { "Ethereum", "eth/main" },
+        { "Litecoin", "ltc/main" },
+        { "Dash", "dash/main" }
+    };
 }

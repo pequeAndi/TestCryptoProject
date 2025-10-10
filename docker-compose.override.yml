@@ -1,0 +1,17 @@
+# Override for local development
+version: '3.8'
+
+services:
+  bhs.webapi:
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ASPNETCORE_URLS=http://+:8080
+      - ConnectionStrings__DefaultConnection=Host=postgres;Port=5432;Database=blockchain_history;Username=bhs_user;Password=bhs_password
+      - BlockCypher__Token=token-from-blockcypher
+      - WebHooks__BaseUrl=http://localhost:8080
+      - WebHooks__IsActive=false
+    volumes:
+      - ./BHS.WebAPI:/app
+    ports:
+      - "8080:8080"
+      - "8081:8081"

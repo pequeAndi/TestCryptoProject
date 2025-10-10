@@ -20,7 +20,8 @@
     </ItemGroup>
 
     <ItemGroup>
-      <Folder Include="BlockCypher\Queries\" />
+      <Folder Include="Blockchain\Queries\" />
+      <Folder Include="Blockchain\Services\" />
     </ItemGroup>
 
 </Project>

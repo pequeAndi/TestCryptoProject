@@ -1,22 +1,72 @@
 ﻿{
   "$schema": "https://json.schemastore.org/launchsettings.json",
   "profiles": {
-    "http": {
+    "Development": {
       "commandName": "Project",
       "dotnetRunMessages": true,
-      "launchBrowser": false,
-      "applicationUrl": "http://localhost:5236",
-      "environmentVariables": {
-        "ASPNETCORE_ENVIRONMENT": "Development"
-      }
-    },
-    "https": {
-      "commandName": "Project",
-      "dotnetRunMessages": true,
-      "launchBrowser": false,
+      "launchBrowser": true,
+      "launchUrl": "swagger",
       "applicationUrl": "https://localhost:7178;http://localhost:5236",
       "environmentVariables": {
-        "ASPNETCORE_ENVIRONMENT": "Development"
+        "ASPNETCORE_ENVIRONMENT": "Development",
+        "ConnectionStrings__DefaultConnection": "Data Source=My.db",
+        "BlockCypher__Token": "token-from-blockcypher",
+        "WebHooks__BaseUrl": "http://localhost:5236",
+        "WebHooks__IsActive": "false"
+      }
+    },
+    "Development-HTTPS": {
+      "commandName": "Project",
+      "dotnetRunMessages": true,
+      "launchBrowser": true,
+      "launchUrl": "swagger",
+      "applicationUrl": "https://localhost:7178",
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development",
+        "ConnectionStrings__DefaultConnection": "Data Source=My.db",
+        "BlockCypher__Token": "token-from-blockcypher",
+        "WebHooks__BaseUrl": "https://localhost:7178",
+        "WebHooks__IsActive": "false"
+      }
+    },
+    "Staging": {
+      "commandName": "Project",
+      "dotnetRunMessages": true,
+      "launchBrowser": false,
+      "applicationUrl": "https://localhost:5001;http://localhost:5000",
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Staging",
+        "ConnectionStrings__DefaultConnection": "Host=localhost;Port=5432;Database=blockchain_history_staging;Username=bhs_user;Password=bhs_password",
+        "BlockCypher__Token": "your-staging-token",
+        "WebHooks__BaseUrl": "https://staging.your-domain.com",
+        "WebHooks__IsActive": "true"
+      }
+    },
+    "Production": {
+      "commandName": "Project",
+      "dotnetRunMessages": false,
+      "launchBrowser": false,
+      "applicationUrl": "https://localhost:5001;http://localhost:5000",
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Production",
+        "ConnectionStrings__DefaultConnection": "Host=localhost;Port=5432;Database=blockchain_history;Username=bhs_user;Password=bhs_password",
+        "BlockCypher__Token": "your-production-token",
+        "WebHooks__BaseUrl": "https://your-domain.com",
+        "WebHooks__IsActive": "true"
+      }
+    },
+    "Docker": {
+      "commandName": "Docker",
+      "launchBrowser": true,
+      "launchUrl": "{Scheme}://{ServiceHost}:{ServicePort}/swagger",
+      "publishAllPorts": true,
+      "useSSL": true,
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Production",
+        "ConnectionStrings__DefaultConnection": "Host=postgres;Port=5432;Database=blockchain_history;Username=bhs_user;Password=bhs_password",
+        "BlockCypher__Token": "your-production-token",
+        "WebHooks__BaseUrl": "https://your-domain.com",
+        "WebHooks__IsActive": "true"
       }
     }
   }

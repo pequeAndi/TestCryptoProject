@@ -4,11 +4,8 @@ using BHS.WebAPI.Extensions;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services
 builder.Services.AddApplicationServices(builder.Configuration);
 builder.Services.AddHealthChecks();
-
-// Add Swagger
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen(c =>
 {
@@ -22,7 +19,6 @@ builder.Services.AddSwaggerGen(c =>
 
 var app = builder.Build();
 
-// Configure Swagger
 if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();
@@ -33,8 +29,8 @@ if (app.Environment.IsDevelopment())
     });
 }
 
-app.UseHttpsRedirection();
 app.RegisterEndpoints();
+app.MapControllers();
 app.MapHealthChecks(EndpointConstants.Health);
 
 await app.RunAsync();

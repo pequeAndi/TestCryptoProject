@@ -17,14 +17,10 @@ namespace BHS.Persistence.Migrations
 #pragma warning disable 612, 618
             modelBuilder.HasAnnotation("ProductVersion", "9.0.1");
 
-            modelBuilder.Entity("BHS.Domain.Entities.V2.BlockEntity", b =>
+            modelBuilder.Entity("BHS.Domain.Entities.BlockEntity", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("TEXT");
-
-                    b.Property<decimal>("Balance")
-                        .HasPrecision(18, 8)
                         .HasColumnType("TEXT");
 
                     b.Property<string>("Bits")
@@ -37,9 +33,6 @@ namespace BHS.Persistence.Migrations
 
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("TEXT");
-
-                    b.Property<long>("Difficulty")
-                        .HasColumnType("INTEGER");
 
                     b.Property<string>("Hash")
                         .IsRequired()
@@ -58,8 +51,10 @@ namespace BHS.Persistence.Migrations
                         .HasColumnType("INTEGER");
 
                     b.Property<string>("PreviousBlockHash")
-                        .IsRequired()
                         .HasMaxLength(64)
+                        .HasColumnType("TEXT");
+
+                    b.Property<Guid?>("PreviousBlockId")
                         .HasColumnType("TEXT");
 
                     b.Property<long>("Size")
@@ -69,14 +64,6 @@ namespace BHS.Persistence.Migrations
                         .HasColumnType("TEXT");
 
                     b.Property<decimal>("TotalFees")
-                        .HasPrecision(18, 8)
-                        .HasColumnType("TEXT");
-
-                    b.Property<decimal>("TotalReceived")
-                        .HasPrecision(18, 8)
-                        .HasColumnType("TEXT");
-
-                    b.Property<decimal>("TotalSent")
                         .HasPrecision(18, 8)
                         .HasColumnType("TEXT");
 
@@ -94,6 +81,10 @@ namespace BHS.Persistence.Migrations
                         .IsUnique();
 
                     b.HasIndex("Height");
+
+                    b.HasIndex("PreviousBlockHash");
+
+                    b.HasIndex("PreviousBlockId");
 
                     b.HasIndex("Timestamp");
 
@@ -380,9 +371,18 @@ namespace BHS.Persistence.Migrations
                     b.ToTable("TransactionOutputs", (string)null);
                 });
 
+            modelBuilder.Entity("BHS.Domain.Entities.BlockEntity", b =>
+                {
+                    b.HasOne("BHS.Domain.Entities.BlockEntity", "PreviousBlock")
+                        .WithMany("NextBlocks")
+                        .HasForeignKey("PreviousBlockId");
+
+                    b.Navigation("PreviousBlock");
+                });
+
             modelBuilder.Entity("BHS.Domain.Entities.V2.TransactionEntity", b =>
                 {
-                    b.HasOne("BHS.Domain.Entities.V2.BlockEntity", "Block")
+                    b.HasOne("BHS.Domain.Entities.BlockEntity", "Block")
                         .WithMany("Transactions")
                         .HasForeignKey("BlockId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -413,8 +413,10 @@ namespace BHS.Persistence.Migrations
                     b.Navigation("Transaction");
                 });
 
-            modelBuilder.Entity("BHS.Domain.Entities.V2.BlockEntity", b =>
+            modelBuilder.Entity("BHS.Domain.Entities.BlockEntity", b =>
                 {
+                    b.Navigation("NextBlocks");
+
                     b.Navigation("Transactions");
                 });
 

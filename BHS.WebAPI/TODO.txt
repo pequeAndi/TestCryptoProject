@@ -8,4 +8,4 @@ Remove test from BlockChain type
 Add migration
 
 cd BHS.WebAPI 
-dotnet ef migrations add UpdateEntitiesWithTransactionsInfo --project ../BHS.Persistence --startup-project .
+dotnet ef migrations add UpdateEntitiesAfterWebHookImplementation --project ../BHS.Persistence --startup-project .
