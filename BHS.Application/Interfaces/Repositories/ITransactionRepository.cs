@@ -11,4 +11,5 @@ public interface ITransactionRepository : IGenericRepository<TransactionEntity>
     Task<int> CountByBlockIdAsync(Guid blockId);
     Task<IEnumerable<TransactionEntity>> GetByBlockchainTypeAsync(BlockchainType blockchainType, int skip = 0, int take = 100);
     Task<IEnumerable<TransactionEntity>> GetLatestTransactionsAsync(BlockchainType blockchainType, int count = 10);
+    Task<IEnumerable<TransactionEntity>> GetAllAsync(string? searchTerm, string? blockchainType, CancellationToken ct);
 }

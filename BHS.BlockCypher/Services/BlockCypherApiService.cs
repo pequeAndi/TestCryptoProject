@@ -1,10 +1,12 @@
 using System.Text.Json;
 using AutoMapper;
+using BHS.Application.Blockchain.Models;
 using BHS.Application.BlockCypher.Models;
 using BHS.Application.Interfaces.Services;
+using BHS.BlockCypher.Configuration;
 using BHS.BlockCypher.Responses;
 using BHS.Domain.Enums;
-using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.Options;
 using Microsoft.Extensions.Logging;
 
 namespace BHS.BlockCypher.Services;
@@ -14,13 +16,14 @@ internal sealed class BlockCypherApiService : IBlockCypherApiService
     private readonly HttpClient _httpClient;
     private readonly ILogger<BlockCypherApiService> _logger;
     private readonly IMapper _mapper;
-    private const string Token = "bba4b71f4ecb436f959decfa87989edb";
+    private readonly BlockCypherOptions _options;
 
-    public BlockCypherApiService(HttpClient httpClient, ILogger<BlockCypherApiService> logger, IConfiguration configuration, IMapper mapper)
+    public BlockCypherApiService(HttpClient httpClient, ILogger<BlockCypherApiService> logger, IOptions<BlockCypherOptions> options, IMapper mapper)
     {
         _httpClient = httpClient;
         _logger = logger;
         _mapper = mapper;
+        _options = options.Value;
     }
 
     public async Task<BlockchainModel?> GetLatestBlockchainInfoAsync(BlockchainType blockchainType)
@@ -28,7 +31,7 @@ internal sealed class BlockCypherApiService : IBlockCypherApiService
         try
         {
             var baseUrl = GetBaseUrl(blockchainType);
-            var endpoint = $"{baseUrl}?token={Token}";
+            var endpoint = $"{baseUrl}?token={_options.Token}";
             
             _logger.LogInformation("Fetching latest blockchain info for {BlockchainType} from {Endpoint}", blockchainType, endpoint);
 
@@ -63,7 +66,7 @@ internal sealed class BlockCypherApiService : IBlockCypherApiService
         try
         {
             var baseUrl = GetBaseUrl(blockchainType);
-            var endpoint = $"{baseUrl}/blocks/{height}?token={Token}";
+            var endpoint = $"{baseUrl}/blocks/{height}?token={_options.Token}";
             
             _logger.LogInformation("Fetching block {Height} for {BlockchainType} from {Endpoint}", height, blockchainType, endpoint);
 
@@ -91,7 +94,7 @@ internal sealed class BlockCypherApiService : IBlockCypherApiService
         try
         {
             var baseUrl = GetBaseUrl(blockchainType);
-            var endpoint = $"{baseUrl}/blocks/{hash}?token={Token}";
+            var endpoint = $"{baseUrl}/blocks/{hash}?token={_options.Token}";
             
             _logger.LogInformation("Fetching block {Hash} for {BlockchainType} from {Endpoint}", hash, blockchainType, endpoint);
 
@@ -119,7 +122,7 @@ internal sealed class BlockCypherApiService : IBlockCypherApiService
         try
         {
             var baseUrl = GetBaseUrl(blockchainType);
-            var endpoint = $"{baseUrl}/txs/{transactionHash}?token={Token}";
+            var endpoint = $"{baseUrl}/txs/{transactionHash}?token={_options.Token}";
             
             _logger.LogInformation("Fetching transaction {Hash} for {BlockchainType} from {Endpoint}", transactionHash, blockchainType, endpoint);
 
@@ -274,14 +277,15 @@ internal sealed class BlockCypherApiService : IBlockCypherApiService
 
     private string GetBaseUrl(BlockchainType blockchainType)
     {
-        return blockchainType switch
+        var networkPath = blockchainType switch
         {
-            BlockchainType.Bitcoin => $"https://api.blockcypher.com/v1/btc/main",
-            // BlockchainType.BitcoinTestnet => $"https://api.blockcypher.com/v1/btc/test3",
-            BlockchainType.Ethereum => $"https://api.blockcypher.com/v1/eth/main",
-            BlockchainType.Litecoin => $"https://api.blockcypher.com/v1/ltc/main",
-            BlockchainType.Dash => $"https://api.blockcypher.com/v1/dash/main",
+            BlockchainType.Bitcoin => _options.NetworkUrls["Bitcoin"],
+            BlockchainType.Ethereum => _options.NetworkUrls["Ethereum"],
+            BlockchainType.Litecoin => _options.NetworkUrls["Litecoin"],
+            BlockchainType.Dash => _options.NetworkUrls["Dash"],
             _ => throw new ArgumentException($"Unsupported blockchain type: {blockchainType}")
         };
+        
+        return $"{_options.BaseUrl}/{networkPath}";
     }
 }

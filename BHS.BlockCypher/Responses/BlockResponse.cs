@@ -14,10 +14,10 @@ public class BlockResponse
     public string Chain { get; set; } = string.Empty;
     
     [JsonPropertyName("total")]
-    public long Total { get; set; }
+    public decimal Total { get; set; }
     
     [JsonPropertyName("fees")]
-    public long Fees { get; set; }
+    public decimal Fees { get; set; }
     
     [JsonPropertyName("size")]
     public long Size { get; set; }

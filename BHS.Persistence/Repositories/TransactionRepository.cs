@@ -53,4 +53,31 @@ public sealed class TransactionRepository(ApplicationDbContext context) : Generi
             .Take(count)
             .ToListAsync();
     }
+
+    public async Task<IEnumerable<TransactionEntity>> GetAllAsync(string? searchTerm, string? blockchainType, CancellationToken ct)
+    {
+        var query = _dbSet
+            .Include(t => t.Inputs)
+            .Include(t => t.Outputs)
+            .Include(t => t.Block)
+            .AsQueryable();
+
+        if (!string.IsNullOrEmpty(blockchainType) && Enum.TryParse<BlockchainType>(blockchainType, true, out var parsedBlockchainType))
+        {
+            query = query.Where(t => t.BlockchainType == parsedBlockchainType);
+        }
+
+        if (!string.IsNullOrEmpty(searchTerm))
+        {
+            query = query.Where(t => 
+                t.Hash.Contains(searchTerm) || 
+                t.TotalInput.ToString().Contains(searchTerm) ||
+                t.TotalOutput.ToString().Contains(searchTerm) ||
+                t.Fee.ToString().Contains(searchTerm));
+        }
+
+        return await query
+            .OrderByDescending(t => t.Timestamp)
+            .ToListAsync(ct);
+    }
 }

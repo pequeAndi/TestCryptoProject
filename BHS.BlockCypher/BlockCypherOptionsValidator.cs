@@ -22,10 +22,13 @@ public class BlockCypherOptionsValidator : AbstractValidator<BlockCypherOptions>
             .Must(BeValidUrl)
             .WithMessage("BaseUrl must be a valid URL");
 
-        RuleFor(x => x.Network)
+        RuleFor(x => x.Token)
             .NotEmpty()
-            .Must(BeValidNetwork)
-            .WithMessage($"Network must be one of: {string.Join(", ", ValidNetworks)}");
+            .WithMessage("Token is required");
+
+        RuleFor(x => x.NetworkUrls)
+            .NotNull()
+            .WithMessage("NetworkUrls must be configured");
 
         RuleFor(x => x.TimeoutSeconds)
             .GreaterThan(0)
@@ -49,8 +52,4 @@ public class BlockCypherOptionsValidator : AbstractValidator<BlockCypherOptions>
                (uri.Scheme == Uri.UriSchemeHttp || uri.Scheme == Uri.UriSchemeHttps);
     }
 
-    private static bool BeValidNetwork(string network)
-    {
-        return ValidNetworks.Contains(network);
-    }
 }
