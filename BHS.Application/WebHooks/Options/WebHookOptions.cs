@@ -1,4 +1,4 @@
-namespace BHS.Application.BlockCypher.WebHooks.Options;
+namespace BHS.Application.WebHooks.Options;
 
 public sealed class WebHookOptions
 {

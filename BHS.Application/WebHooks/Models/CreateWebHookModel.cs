@@ -1,4 +1,4 @@
-namespace BHS.Application.BlockCypher.WebHooks.Models;
+namespace BHS.Application.WebHooks.Models;
 
 public class CreateWebHookModel
 {

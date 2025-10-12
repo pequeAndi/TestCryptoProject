@@ -1,7 +1,6 @@
 using System.Text.Json;
 using AutoMapper;
 using BHS.Application.Blockchain.Models;
-using BHS.Application.BlockCypher.Models;
 using BHS.Application.Interfaces.Services;
 using BHS.BlockCypher.Configuration;
 using BHS.BlockCypher.Responses;

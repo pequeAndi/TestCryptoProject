@@ -2,7 +2,7 @@ using System.Net;
 using System.Text;
 using System.Text.Json;
 using AutoMapper;
-using BHS.Application.BlockCypher.WebHooks.Models;
+using BHS.Application.WebHooks.Models;
 using BHS.Application.Interfaces.Services;
 using BHS.BlockCypher.Models;
 using BHS.BlockCypher.Configuration;

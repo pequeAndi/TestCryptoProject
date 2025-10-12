@@ -1,7 +1,6 @@
 using AutoMapper;
 using BHS.Application.Blockchain.Models;
-using BHS.Application.BlockCypher.Models;
-using BHS.Application.BlockCypher.WebHooks.Models;
+using BHS.Application.WebHooks.Models;
 using BHS.BlockCypher.Models;
 using BHS.BlockCypher.Responses;
 using BHS.Domain.Entities;

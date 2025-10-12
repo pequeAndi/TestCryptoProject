@@ -1,6 +1,5 @@
 using System.Reflection;
-using BHS.Application.BlockCypher.WebHooks.Options;
-using BHS.Application.Interfaces.Services;
+using BHS.Application.WebHooks.Options;
 using FluentValidation;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
