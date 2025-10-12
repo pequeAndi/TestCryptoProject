@@ -1,4 +1,4 @@
-namespace BHS.Application.History.Models;
+namespace BHS.Application.Common.Models;
 
 public sealed class PaginatedResultModel<TModel> where TModel : class
 {

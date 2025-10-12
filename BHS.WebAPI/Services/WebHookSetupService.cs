@@ -1,5 +1,4 @@
-using BHS.Application.BlockCypher.Commands;
-using BHS.Application.BlockCypher.WebHooks.Options;
+using BHS.Application.WebHooks.Options;
 using BHS.Application.WebHooks.Commands;
 using BHS.Domain.Enums;
 using MediatR;

@@ -1,6 +1,6 @@
 using BHS.Domain.Enums;
 
-namespace BHS.Application.BlockCypher.Models;
+namespace BHS.Application.Blockchain.Models;
 
 public class SyncResult
 {

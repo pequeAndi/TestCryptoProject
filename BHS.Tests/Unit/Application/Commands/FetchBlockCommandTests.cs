@@ -1,7 +1,6 @@
 using AutoMapper;
-using BHS.Application.BlockCypher.Commands;
+using BHS.Application.Blockchain.Commands;
 using BHS.Application.Blockchain.Models;
-using BHS.Application.BlockCypher.Models;
 using BHS.Application.Interfaces.Repositories;
 using BHS.Application.Interfaces.Services;
 using BHS.Domain.Entities;

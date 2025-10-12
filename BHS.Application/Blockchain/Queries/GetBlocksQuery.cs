@@ -1,6 +1,6 @@
 using AutoMapper;
 using BHS.Application.Blockchain.Models;
-using BHS.Application.History.Models;
+using BHS.Application.Common.Models;
 using BHS.Application.Interfaces.Repositories;
 using MediatR;
 using Microsoft.Extensions.Logging;

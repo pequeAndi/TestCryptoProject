@@ -1,5 +1,4 @@
-namespace BHS.Application.Blockchain.Models
-{
+namespace BHS.Application.Blockchain.Models;
     public class TransactionOutputModel
     {
         public Guid Id { get; set; }
@@ -20,4 +19,3 @@ namespace BHS.Application.Blockchain.Models
     
         public virtual TransactionModel Transaction { get; set; } = null!;
     }
-}

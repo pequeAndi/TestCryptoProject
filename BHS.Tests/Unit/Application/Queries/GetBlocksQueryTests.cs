@@ -1,7 +1,7 @@
 using AutoMapper;
 using BHS.Application.Blockchain.Models;
 using BHS.Application.Blockchain.Queries;
-using BHS.Application.History.Models;
+using BHS.Application.Common.Models;
 using BHS.Application.Interfaces.Repositories;
 using BHS.Domain.Entities;
 using BHS.Domain.Entities.V2;

@@ -1,4 +1,3 @@
-using BHS.Application.BlockCypher.Models;
 using BHS.Domain.Enums;
 
 namespace BHS.Application.Blockchain.Models;

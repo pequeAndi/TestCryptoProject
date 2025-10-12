@@ -1,6 +1,5 @@
 using AutoMapper;
 using BHS.Application.Blockchain.Models;
-using BHS.Application.BlockCypher.Models;
 using BHS.Application.Interfaces.Repositories;
 using BHS.Application.Interfaces.Services;
 using BHS.Domain.Entities;
@@ -9,7 +8,7 @@ using BHS.Domain.Enums;
 using MediatR;
 using Microsoft.Extensions.Logging;
 
-namespace BHS.Application.BlockCypher.Commands;
+namespace BHS.Application.Blockchain.Commands;
 
 public class FetchBlockCommand : IRequest<Guid>
 {
