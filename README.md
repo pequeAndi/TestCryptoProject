@@ -34,7 +34,7 @@ BHS.Shared/          # Shared utilities
 1. **Clone the repository:**
    ```bash
    git clone <repository-url>
-   cd TestCryptoProject3
+   cd TestCryptoProject
    ```
 
 2. **Start all services with one command:**
@@ -208,7 +208,7 @@ sh get-docker.sh
 
 # Clone the project
 git clone <repository-url>
-cd TestCryptoProject3
+cd TestCryptoProject
 ```
 
 ### 2. Environment Configuration
