@@ -11,24 +11,36 @@ using Microsoft.Extensions.Logging;
 
 namespace BHS.BlockCypher.Services;
 
-internal sealed class BlockCypherApiService : IBlockCypherApiService 
+public sealed class BlockCypherApiService : IBlockCypherApiService 
 {
     private readonly HttpClient _httpClient;
     private readonly ILogger<BlockCypherApiService> _logger;
     private readonly IMapper _mapper;
     private readonly BlockCypherOptions _options;
+    private readonly IRetryService _retryService;
+    private readonly IPollingService _pollingService;
 
-    public BlockCypherApiService(HttpClient httpClient, ILogger<BlockCypherApiService> logger, IOptions<BlockCypherOptions> options, IMapper mapper)
+    public BlockCypherApiService(
+        HttpClient httpClient, 
+        ILogger<BlockCypherApiService> logger, 
+        IOptions<BlockCypherOptions> options, 
+        IMapper mapper,
+        IRetryService retryService,
+        IPollingService pollingService)
     {
         _httpClient = httpClient;
         _logger = logger;
         _mapper = mapper;
         _options = options.Value;
+        _retryService = retryService;
+        _pollingService = pollingService;
     }
 
     public async Task<BlockchainModel?> GetLatestBlockchainInfoAsync(BlockchainType blockchainType)
     {
-        try
+        var operationName = $"GetLatestBlockchainInfo_{blockchainType}";
+        
+        return await _retryService.ExecuteWithRetryAsync(async () =>
         {
             var baseUrl = GetBaseUrl(blockchainType);
             var endpoint = $"{baseUrl}?token={_options.Token}";
@@ -53,17 +65,14 @@ internal sealed class BlockCypherApiService : IBlockCypherApiService
             _logger.LogInformation("Successfully fetched blockchain info for {BlockchainType} at height {Height}", 
                 blockchainType, blockchainData.Height);
             return _mapper.Map<BlockchainModel>(blockchainData);
-        }
-        catch (Exception ex)
-        {
-            _logger.LogError(ex, "Error fetching latest blockchain info for {BlockchainType}", blockchainType);
-            throw new Exception($"Failed to fetch latest blockchain info for {blockchainType}: {ex.Message}", ex);
-        }
+        }, operationName);
     }
 
     public async Task<BlockModel?> GetBlockByHeightAsync(BlockchainType blockchainType, int height)
     {
-        try
+        var operationName = $"GetBlockByHeight_{blockchainType}_{height}";
+        
+        return await _retryService.ExecuteWithRetryAsync(async () =>
         {
             var baseUrl = GetBaseUrl(blockchainType);
             var endpoint = $"{baseUrl}/blocks/{height}?token={_options.Token}";
@@ -81,12 +90,7 @@ internal sealed class BlockCypherApiService : IBlockCypherApiService
 
             _logger.LogInformation("Successfully fetched block {Height} for {BlockchainType}", height, blockchainType);
             return _mapper.Map<BlockModel>(blockData);
-        }
-        catch (Exception ex)
-        {
-            _logger.LogError(ex, "Error fetching block {Height} for {BlockchainType}", height, blockchainType);
-            throw new Exception($"Failed to fetch block {height} for {blockchainType}: {ex.Message}", ex);
-        }
+        }, operationName);
     }
 
     public async Task<BlockModel?> GetBlockByHashAsync(BlockchainType blockchainType, string hash)
@@ -287,5 +291,37 @@ internal sealed class BlockCypherApiService : IBlockCypherApiService
         };
         
         return $"{_options.BaseUrl}/{networkPath}";
+    }
+
+    public async Task<BlockModel> PollForBlockByHeightAsync(BlockchainType blockchainType, int height, int maxAttempts = 10, int delayMilliseconds = 2000)
+    {
+        var operationName = $"PollForBlockByHeight_{blockchainType}_{height}";
+        
+        return await _pollingService.PollUntilNotNullAsync(
+            async () => await GetBlockByHeightAsync(blockchainType, height),
+            operationName,
+            maxAttempts,
+            delayMilliseconds);
+    }
+
+    public async Task<BlockModel> PollForLatestBlockAsync(BlockchainType blockchainType, int minHeight, int maxAttempts = 10, int delayMilliseconds = 2000)
+    {
+        var operationName = $"PollForLatestBlock_{blockchainType}_minHeight_{minHeight}";
+        
+        var blockchainInfo = await _pollingService.PollUntilConditionAsync(
+            async () => await GetLatestBlockchainInfoAsync(blockchainType),
+            blockchain => blockchain != null && blockchain.Height >= minHeight,
+            operationName,
+            maxAttempts,
+            delayMilliseconds);
+
+        // Get the actual block by height
+        var block = await GetBlockByHeightAsync(blockchainType, blockchainInfo!.Height);
+        if (block == null)
+        {
+            throw new InvalidOperationException($"Block with height {blockchainInfo.Height} not found");
+        }
+        
+        return block;
     }
 }

@@ -2,35 +2,43 @@ using BHS.WebAPI.Constants;
 using BHS.WebAPI.Endpoints;
 using BHS.WebAPI.Extensions;
 
-var builder = WebApplication.CreateBuilder(args);
+namespace BHS.WebAPI;
 
-builder.Services.AddApplicationServices(builder.Configuration);
-builder.Services.AddHealthChecks();
-builder.Services.AddEndpointsApiExplorer();
-builder.Services.AddSwaggerGen(c =>
+public partial class Program
 {
-    c.SwaggerDoc("v1", new Microsoft.OpenApi.Models.OpenApiInfo
+    public static async Task Main(string[] args)
     {
-        Title = "Blockchain History Service API",
-        Version = "v1",
-        Description = "API for blockchain history management"
-    });
-});
+        var builder = WebApplication.CreateBuilder(args);
 
-var app = builder.Build();
+        builder.Services.AddApplicationServices(builder.Configuration);
+        builder.Services.AddHealthChecks();
+        builder.Services.AddEndpointsApiExplorer();
+        builder.Services.AddSwaggerGen(c =>
+        {
+            c.SwaggerDoc("v1", new Microsoft.OpenApi.Models.OpenApiInfo
+            {
+                Title = "Blockchain History Service API",
+                Version = "v1",
+                Description = "API for blockchain history management"
+            });
+        });
 
-if (app.Environment.IsDevelopment())
-{
-    app.UseSwagger();
-    app.UseSwaggerUI(c =>
-    {
-        c.SwaggerEndpoint("/swagger/v1/swagger.json", "Blockchain History Service API v1");
-        c.RoutePrefix = "swagger";
-    });
+        var app = builder.Build();
+
+        if (app.Environment.IsDevelopment())
+        {
+            app.UseSwagger();
+            app.UseSwaggerUI(c =>
+            {
+                c.SwaggerEndpoint("/swagger/v1/swagger.json", "Blockchain History Service API v1");
+                c.RoutePrefix = "swagger";
+            });
+        }
+
+        app.RegisterEndpoints();
+        app.MapControllers();
+        app.MapHealthChecks(EndpointConstants.Health);
+
+        await app.RunAsync();
+    }
 }
-
-app.RegisterEndpoints();
-app.MapControllers();
-app.MapHealthChecks(EndpointConstants.Health);
-
-await app.RunAsync();

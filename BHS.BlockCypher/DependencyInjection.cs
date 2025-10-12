@@ -16,9 +16,12 @@ public static class DependencyInjection
     {
         return services
             .Configure<BlockCypherOptions>(configuration.GetSection(BlockCypherOptions.SectionName))
+            .Configure<RetryOptions>(configuration.GetSection(RetryOptions.SectionName))
             .AddSingleton<IValidator<BlockCypherOptions>, BlockCypherOptionsValidator>()
             .AddAutoMapper(_ => { }, typeof(MappingProfile))
             .AddBlockCypherHttpClient()
+            .AddScoped<IRetryService, RetryService>()
+            .AddScoped<IPollingService, PollingService>()
             .AddScoped<IHttpClientService>(provider =>
             {
                 var httpClientFactory = provider.GetRequiredService<IHttpClientFactory>();

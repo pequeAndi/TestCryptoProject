@@ -21,6 +21,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BHS.Persistence", "BHS.Pers
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BHS.BlockCypher", "BHS.BlockCypher\BHS.BlockCypher.csproj", "{81219EB9-7192-4ECD-BBA6-7AC7F1B6F64F}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BHS.Tests", "BHS.Tests\BHS.Tests.csproj", "{66EA84CE-7447-4356-B2CB-09B490A9F2CB}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -47,6 +49,10 @@ Global
 		{81219EB9-7192-4ECD-BBA6-7AC7F1B6F64F}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{81219EB9-7192-4ECD-BBA6-7AC7F1B6F64F}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{81219EB9-7192-4ECD-BBA6-7AC7F1B6F64F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{66EA84CE-7447-4356-B2CB-09B490A9F2CB}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{66EA84CE-7447-4356-B2CB-09B490A9F2CB}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{66EA84CE-7447-4356-B2CB-09B490A9F2CB}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{66EA84CE-7447-4356-B2CB-09B490A9F2CB}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(NestedProjects) = preSolution
 		{C1CF59BD-8900-498C-ABDC-A2C35C474462} = {48B5CF46-B391-47B8-98CF-EBF570EFD668}
